@@ -1,40 +1,6 @@
 import Link from "next/link";
 
-const books = [
-  {
-    slug: "ravens-revenge",
-    number: "01",
-    title: "Raven’s Revenge",
-    kicker: "A Ramona Gonzalez Mystery",
-    image: "/images/raven.png",
-    className: "raven",
-    summary:
-      "On a remote island in the Salish Sea, a scientist and her husband are murdered—and their deadly, raven-killing virus vanishes. Detective Ramona Gonzalez must choose her way through an ancient conflict between those who cherish the natural world and those determined to dominate it.",
-    status: "Forthcoming",
-  },
-  {
-    slug: "assisted-killing",
-    number: "02",
-    title: "Assisted Killing",
-    kicker: "A Ramona Gonzalez Mystery",
-    image: null,
-    className: "assisted",
-    summary:
-      "A predatory nurse is found murdered in an elegant senior residence, and a valuable artwork disappears. As greed, jealousy, and revenge converge, Detective Ramona Gonzalez suspects the answer lies in a killing buried deep in the residents’ past.",
-    status: "In development",
-  },
-  {
-    slug: "chain-reaction",
-    number: "03",
-    title: "Chain Reaction",
-    kicker: "A Jimmy Elmore Thriller",
-    image: "/images/chain-reaction.png",
-    className: "chain",
-    summary:
-      "After witnessing his journalist neighbor’s assassination, former Special Forces soldier Jimmy Elmore joins forces with his neighbor’s half-sister. Their pursuit of the truth leads from Seattle to Colorado—and into a conspiracy built on trafficking, political power, and classified secrets.",
-    status: "In development",
-  },
-];
+import { ravensRevenge } from "./books/ravens-revenge";
 
 export default function Home() {
   return (
@@ -81,39 +47,25 @@ export default function Home() {
             <p className="section-label">BOOKS</p>
             <h2>Stories from the edge</h2>
           </div>
-          <p>Mysteries and thrillers rooted in place, science, and moral consequence.</p>
+          <p>Mysteries rooted in place, science, and moral consequence.</p>
         </div>
 
-        <div className="book-list">
-          {books.map((book) => (
-            <article className="book-row" key={book.slug}>
-              <div className={`book-art ${book.className}`}>
-                {book.image && <img src={book.image} alt="" />}
-                {book.className === "assisted" && (
-                  <div className="assisted-art" aria-hidden="true">
-                    <span className="window" /><span className="chair" /><span className="frame" />
-                  </div>
-                )}
-                <div className="cover-type">
-                  <small>GOSS CLARK</small>
-                  <strong>{book.title}</strong>
-                </div>
-              </div>
-              <div className="book-info">
-                <div className="book-meta"><span>{book.number}</span><span>{book.kicker}</span></div>
-                <h3>{book.title}</h3>
-                <p>{book.summary}</p>
-                <Link className="text-link" href={`/books/${book.slug}`}>
-                  Read the full synopsis <span>→</span>
-                </Link>
-              </div>
-              <div className="book-status"><span />{book.status}</div>
-            </article>
-          ))}
-        </div>
-        <div className="next-book">
-          <span>04</span><p>A fourth story is taking shape.</p><Link href="/journal">Follow the journal →</Link>
-        </div>
+        <article className="featured-book">
+          <div className="featured-book-title">
+            <p className="section-label">{ravensRevenge.subtitle}</p>
+            <h3>{ravensRevenge.title}</h3>
+            <p className="featured-book-date">
+              <span>Coming</span>{" "}
+              <time dateTime={ravensRevenge.publicationDateISO}>{ravensRevenge.publicationDate}</time>
+            </p>
+          </div>
+          <div className="featured-book-copy">
+            <p>{ravensRevenge.synopsis[0]}</p>
+            <Link className="text-link" href={`/books/${ravensRevenge.slug}`}>
+              Read the full synopsis <span>→</span>
+            </Link>
+          </div>
+        </article>
       </section>
 
       <section className="author-teaser">
